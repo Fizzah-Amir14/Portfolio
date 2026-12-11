@@ -39,26 +39,35 @@
 
 <header class="hero wrap" style="position:relative;">
   <img class="motif" src="assets/svg/motif-1.svg" alt="">
-  <p class="eyebrow">machine learning · applied data science</p>
-  <h1>I turn messy data into ML models that drive real decisions.</h1>
-  <p class="lede">BS Software Engineering student at COMSATS University Islamabad, specializing in machine learning and applied analytics — currently building predictive models on real-world datasets, with sights set on a research-driven Master's in Germany.</p>
+  <p class="eyebrow">document AI · machine learning · data</p>
+  <h1>I build AI systems and measure where they go wrong.</h1>
+  <p class="lede">BS Software Engineering student at COMSATS University Islamabad, building LLM-powered document automation and honestly evaluated ML. Looking for a summer 2027 AI/ML engineering internship, remote or onsite.</p>
 
   <div class="readout">
-    <span>79M search rows</span><span class="arrow">→</span><span>decay classifier</span><span class="arrow">→</span><span>82.1% acc · 97% recall</span><span class="arrow">·</span><span>flags pages losing search visibility before they tank</span>
+    <span>PDF invoice</span><span class="arrow">→</span><span>LLM extraction</span><span class="arrow">→</span><span>KoSIT-validated XRechnung</span><span class="arrow">·</span><span>97.6% field accuracy on unseen layouts</span>
   </div>
 </header>
 
 <section class="wrap">
   <p class="eyebrow">selected work</p>
   <h2>Projects</h2>
-  <div class="grid">
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+
+    <a class="card" href="projects.html#rechnung2x">
+      <div class="card__img" style="padding:0;"><img src="assets/img/rechnung2x-pipeline.svg" alt="Rechnung2X pipeline diagram" style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card__body">
+        <p class="card__title">Rechnung2X</p>
+        <p class="card__meta">llm · fastapi · docker · document ai</p>
+        <p class="card__desc">German PDF invoices into validated XRechnung e-invoices. 97.6% field accuracy on unseen layouts, plus a second-model check that catches errors the official validator misses.</p>
+      </div>
+    </a>
 
     <a class="card" href="projects.html#flyrank">
       <div class="card__img" style="padding:0;"><img src="assets/img/flyrank-dashboard.png" alt="Content Ranking Decay Predictor Streamlit dashboard" style="width:100%; height:100%; object-fit:cover;"></div>
       <div class="card__body">
-        <p class="card__title">Search Ranking Decay Classifier</p>
-        <p class="card__meta">flyrank · 79M rows · logistic regression</p>
-        <p class="card__desc">Google Search Console data hid which pages were quietly losing rankings. Built a classifier to flag decay early — 82.1% accuracy, 97% recall — before traffic actually drops.</p>
+        <p class="card__title">Search Visibility Classifier</p>
+        <p class="card__meta">flyrank · duckdb · 79M-row warehouse</p>
+        <p class="card__desc">Flags low-visibility pages for SEO review: 82.1% accuracy vs. a 50.1% baseline. Caught a leaking feature that faked a perfect score.</p>
       </div>
     </a>
 
@@ -71,12 +80,12 @@
       </div>
     </a>
 
-    <a class="card" href="projects.html#superstore">
-      <div class="card__img" style="padding:0;"><img src="assets/img/superstore-top-sellers.png" alt="Top 10 sellers by revenue and review scores" style="width:100%; height:100%; object-fit:cover;"></div>
+    <a class="card" href="projects.html#olist">
+      <div class="card__img" style="padding:0;"><img src="assets/img/olist-late-delivery-reviews.png" alt="Average review score for on-time versus late orders" style="width:100%; height:100%; object-fit:contain; background:#fff;"></div>
       <div class="card__body">
-        <p class="card__title">Superstore Sales Analytics</p>
-        <p class="card__meta">python · pandas · matplotlib</p>
-        <p class="card__desc">Superstore's sales data had never been broken down by profitability. Cleaned and pivoted it to surface underperforming categories hiding behind strong top-line revenue.</p>
+        <p class="card__title">Olist E-Commerce EDA</p>
+        <p class="card__meta">python · pandas · 100K+ orders</p>
+        <p class="card__desc">Does late delivery hurt reviews? Across 100K+ orders, late ones average about 2.5 stars against 4.2 for on-time orders.</p>
       </div>
     </a>
 
