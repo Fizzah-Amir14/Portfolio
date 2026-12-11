@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — Fizzah Amir</title>
   <meta property="og:title" content="Projects — Fizzah Amir">
-<meta property="og:description" content="ML and data science projects: search ranking decay classifier, AI job-impact dashboard, and sales analytics.">
-<meta property="og:image" content="https://fizzah-amir14.github.io/Portfolio/assets/img/flyrank-dashboard.png">
+<meta property="og:description" content="AI and data projects: LLM invoice automation (Rechnung2X), a search visibility classifier, an AI job-impact dashboard and an e-commerce EDA.">
+<meta property="og:image" content="https://fizzah-amir14.github.io/Portfolio/assets/img/rechnung2x-pipeline.png">
 <meta property="og:url" content="https://fizzah-amir14.github.io/Portfolio/projects.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/styles.css">
@@ -40,22 +40,38 @@
   <img class="motif" src="assets/svg/motif-1.svg" alt="">
   <p class="eyebrow">selected work</p>
   <h1 style="font-size:clamp(2rem,5vw,2.8rem);">Projects</h1>
-  <p class="lede">Real screenshots below — swap each placeholder with a cropped, clean capture of the actual dashboard, notebook output, or app.</p>
+  <p class="lede">Each project shows the problem, the method, the result and what it still gets wrong.</p>
 </header>
 
 <section class="wrap" style="padding-top:0;">
 
-  <article class="project" id="flyrank">
-    <p class="eyebrow">flyrank internship · lane 4</p>
-    <h2>Search Ranking Decay Classifier</h2>
+  <article class="project" id="rechnung2x">
+    <p class="eyebrow">featured · document AI</p>
+    <h2>Rechnung2X: LLM Invoice Automation</h2>
     <dl class="kv">
-      <dt>data</dt><dd>~79M rows, Google Search Console (via DuckDB pipeline)</dd>
-      <dt>model</dt><dd>Logistic regression — 82.1% accuracy, 97% recall on decay class</dd>
+      <dt>task</dt><dd>German PDF invoices → EN 16931 / XRechnung 3.0 e-invoices</dd>
+      <dt>result</dt><dd>97.6% field accuracy on unseen layouts · 62 of 66 silent errors caught by a two-model check</dd>
+      <dt>stack</dt><dd>Python · Groq LLM API · Pydantic · FastAPI · Docker · KoSIT validator · GitHub Actions</dd>
+    </dl>
+    <div class="project__img" style="padding:0;"><img src="assets/img/rechnung2x-pipeline.svg" alt="Rechnung2X pipeline: PDF invoice, LLM extraction, Pydantic checks, XRechnung XML, KoSIT validator" style="width:100%; height:100%; object-fit:cover; border-radius:4px;"></div>
+    <p>Germany is moving B2B invoicing to structured e-invoices, but most invoices still arrive as PDFs. Rechnung2X reads the PDF, has an LLM extract the fields, checks the arithmetic and IBANs with a Pydantic schema, and builds XML that the official KoSIT validator must accept.</p>
+    <p>The evaluation asks what a validator cannot: is the accepted invoice actually correct? On layouts never seen during development, 78% of the invoices KoSIT accepted still had a wrong field, so I added a second-model agreement gate that catches most of those silent errors before anything is auto-approved. The pipeline runs as a FastAPI service in Docker, with CI testing it against the live validator.</p>
+    <a class="btn" href="https://github.com/Fizzah-Amir14/e-invoice" target="_blank" rel="noopener">view on GitHub →</a>
+    <a class="btn" href="https://huggingface.co/spaces/fizzahamir-14/rechnung2x" target="_blank" rel="noopener">live demo →</a>
+  </article>
+
+  <article class="project" id="flyrank">
+    <p class="eyebrow">flyrank ml internship · capstone</p>
+    <h2>Search Visibility Classifier &amp; Pipeline Audit</h2>
+    <dl class="kv">
+      <dt>data</dt><dd>409,205-page feature set built with DuckDB from a ~79M-row Google Search Console warehouse</dd>
+      <dt>model</dt><dd>Logistic regression: 82.1% accuracy vs. a 50.1% baseline, 97% recall on the target class</dd>
       <dt>stack</dt><dd>Python · DuckDB · scikit-learn · Streamlit · Plotly</dd>
     </dl>
     <div class="project__img" style="padding:0;"><img src="assets/img/flyrank-dashboard.png" alt="Content Ranking Decay Predictor Streamlit dashboard" style="width:100%; height:100%; object-fit:cover; border-radius:4px;"></div>
-    <p>Built an end-to-end pipeline to flag pages losing organic CTR and engagement, from raw GSC exports through a DuckDB-based data contract to a deployed classifier and dashboard. Documented the known limitation on Class 0 recall as part of the capstone research paper.</p>
-    <a class="btn" href="https://github.com/Fizzah-Amir14" target="_blank" rel="noopener">view on GitHub →</a>
+    <p>Built a pipeline from a DuckDB data contract to a deployed Streamlit app that flags low-visibility pages for SEO review. Along the way I found a leaking feature that pushed ROC AUC from 0.70 to an impossible 1.0, and a later client-grouped split showed the honest score was 0.77. The write-up documents what the label can and cannot claim.</p>
+    <a class="btn" href="https://github.com/Fizzah-Amir14/flyrank-ml-internship" target="_blank" rel="noopener">view on GitHub →</a>
+    <a class="btn" href="https://flyrank-ml-internship-5tx26sdqullcgj7petr9yk.streamlit.app" target="_blank" rel="noopener">live app →</a>
   </article>
 
   <article class="project" id="ai-jobs">
@@ -79,24 +95,31 @@
       </div>
     </div>
 
-    <a class="btn" href="https://github.com/Fizzah-Amir14" target="_blank" rel="noopener">view on GitHub →</a>
+    <a class="btn" href="https://github.com/Fizzah-Amir14/AI-Impact-on-Jobs-" target="_blank" rel="noopener">view on GitHub →</a>
   </article>
 
-  <article class="project" id="superstore">
+  <article class="project" id="olist">
     <p class="eyebrow">independent project</p>
-    <h2>Superstore Sales Analytics</h2>
+    <h2>Olist E-Commerce EDA</h2>
     <dl class="kv">
-      <dt>stack</dt><dd>Python · Pandas · Matplotlib</dd>
+      <dt>data</dt><dd>100K+ orders across 8 linked tables (Brazilian e-commerce, Kaggle)</dd>
+      <dt>stack</dt><dd>Python · pandas · matplotlib</dd>
     </dl>
-    <div class="project__img" style="padding:0;"><img src="assets/img/superstore-top-sellers.png" alt="Top 10 sellers by revenue and review scores" style="width:100%; height:100%; object-fit:cover; border-radius:4px;"></div>
-    <p>Sales and profitability analysis built through the full pandas workflow — cleaning, filtering, group-bys and pivot tables — on the Sample Superstore dataset.</p>
+    <div class="project__img" style="padding:0;"><img src="assets/img/olist-late-delivery-reviews.png" alt="Average review score for on-time versus late orders" style="width:100%; height:100%; object-fit:contain; background:#fff; border-radius:4px;"></div>
+    <p>Merged and cleaned eight relational tables to answer five business questions. The clearest finding: late orders average about 2.5 stars against about 4.2 for on-time orders, so delivery speed matters more to reviews than which seller or category an order came from.</p>
 
-    <div style="margin: 20px 0;">
-      <img src="assets/img/superstore-delivery-time.png" alt="Average delivery time by customer state" style="border:1px solid var(--line); border-radius:4px;">
-      <p class="card__meta" style="margin-top:8px;">average delivery time by state</p>
+    <div class="grid" style="grid-template-columns: repeat(2, 1fr); margin: 20px 0;">
+      <div>
+        <img src="assets/img/olist-delivery-time.png" alt="Average delivery time in days by Brazilian customer state" style="border:1px solid var(--line); border-radius:4px;">
+        <p class="card__meta" style="margin-top:8px;">average delivery time by state</p>
+      </div>
+      <div>
+        <img src="assets/img/olist-top-sellers.png" alt="Top 10 sellers by revenue and their average review scores" style="border:1px solid var(--line); border-radius:4px;">
+        <p class="card__meta" style="margin-top:8px;">top sellers: revenue vs. review score</p>
+      </div>
     </div>
 
-    <a class="btn" href="https://github.com/Fizzah-Amir14" target="_blank" rel="noopener">view on GitHub →</a>
+    <a class="btn" href="https://github.com/Fizzah-Amir14/olist-eda" target="_blank" rel="noopener">view on GitHub →</a>
   </article>
 
 </section>
